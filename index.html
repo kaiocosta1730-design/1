@@ -1,0 +1,243 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma pequena homenagem ❤️</title>
+
+<style>
+:root {
+  --cor1: #ff9a9e;
+  --cor2: #fad0c4;
+  --botao: #ff4d6d;
+}
+
+/* TEMAS */
+.tema-rosa { --cor1: #ff9a9e; --cor2: #fad0c4; --botao: #ff4d6d; }
+.tema-azul { --cor1: #89f7fe; --cor2: #66a6ff; --botao: #4d79ff; }
+.tema-vermelho { --cor1: #ff758c; --cor2: #ff3d3d; --botao: #cc0000; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--cor1), var(--cor2));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 15px;
+}
+
+/* BARRA SUPERIOR */
+.top-bar {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px;
+  z-index: 10;
+}
+
+select {
+  padding: 12px 15px;
+  border-radius: 15px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* CORAÇÕES */
+.heart {
+  position: fixed;
+  z-index: 0;
+  color: rgba(255, 0, 100, 0.12);
+  animation: subir linear infinite;
+}
+
+.tema-vermelho .heart {
+  color: rgba(255, 182, 193, 0.35);
+}
+
+@keyframes subir {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+  z-index: 2;
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+h1 { color: var(--botao); }
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: var(--botao);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.poema { margin-top: 15px; white-space: pre-line; }
+
+.foto {
+  width: 100%;
+  max-width: 250px;
+  margin-top: 15px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body class="tema-rosa">
+
+<div class="top-bar">
+  <select onchange="trocarIdioma(this.value)">
+    <option value="pt">🇧🇷 PT</option>
+    <option value="en">🇺🇸 EN</option>
+  </select>
+
+  <select onchange="trocarTema(this.value)">
+    <option value="rosa">🌸 Rosa</option>
+    <option value="azul">💙 Azul</option>
+    <option value="vermelho">❤️ Vermelho</option>
+  </select>
+</div>
+
+<div id="page1" class="container">
+  <h1 id="titulo">Uma pequena homenagem ❤️</h1>
+  <p id="texto">Digite seu nome:</p>
+  <input type="text" id="nome">
+  <button onclick="mostrar()" id="btn">Confirmar</button>
+</div>
+
+<div id="page2" class="container" style="display:none;">
+  <h1 id="titulo2">Para você ❤️</h1>
+  <div id="poema" class="poema"></div>
+  <div id="extra"></div>
+</div>
+
+<script>
+let idioma = "pt";
+
+/* TEMA */
+function trocarTema(tema) {
+  document.body.className = "tema-" + tema;
+
+  document.querySelectorAll(".heart").forEach(h => {
+    if(tema === "vermelho") {
+      h.style.fontSize = (Math.random() * 25 + 30) + "px";
+    } else {
+      h.style.fontSize = (Math.random() * 12 + 12) + "px";
+    }
+  });
+}
+
+/* IDIOMA */
+function trocarIdioma(lang) {
+  idioma = lang;
+
+  if(lang === "en") {
+    titulo.innerText = "A small tribute ❤️";
+    texto.innerText = "Enter your name:";
+    btn.innerText = "Confirm";
+    titulo2.innerText = "For you ❤️";
+  } else {
+    titulo.innerText = "Uma pequena homenagem ❤️";
+    texto.innerText = "Digite seu nome:";
+    btn.innerText = "Confirmar";
+    titulo2.innerText = "Para você ❤️";
+  }
+}
+
+/* CORAÇÕES */
+for (let i = 0; i < 35; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  heart.style.fontSize = (Math.random() * 12 + 12) + "px";
+  document.body.appendChild(heart);
+}
+
+/* MOSTRAR */
+function mostrar() {
+  let nome = document.getElementById("nome").value.trim().toLowerCase();
+
+  if(nome === "") {
+    alert(idioma === "en" ? "Enter your name ❤️" : "Digite seu nome ❤️");
+    return;
+  }
+
+  page1.style.display="none";
+  page2.style.display="block";
+
+  poema.innerText = "";
+  extra.innerHTML = "";
+
+  if(nome.includes("kaio")) {
+    extra.innerText = "TA ESCREVENDO MEU NOME POR QUE? MEU NOME NÃO DEVE SER UTILIZADO EM VÃO. BEIJO NO CU";
+    return;
+  }
+
+  /* POEMA ALEATÓRIO */
+  const poemasPT = [
+    `Você é como um sonho bom que nunca quero acordar ❤️`,
+    `Teu sorriso ilumina até os meus dias mais escuros ✨`,
+    `Se eu pudesse te dar algo, te daria meus olhos... pra você se ver como eu te vejo ❤️`,
+    `Entre todas as pessoas do mundo, eu escolheria você mil vezes 💖`
+  ];
+
+  const poemasEN = [
+    `You are like a dream I never want to wake up from ❤️`,
+    `Your smile lights up even my darkest days ✨`,
+    `If I could give you something, I'd give you my eyes... so you could see yourself the way I see you ❤️`,
+    `Out of everyone in the world, I would choose you a thousand times 💖`
+  ];
+
+  let lista = idioma === "en" ? poemasEN : poemasPT;
+  poema.innerText = lista[Math.floor(Math.random() * lista.length)];
+
+  /* BELA / ISABELA */
+  if(nome.includes("bela") || nome.includes("isabela")) {
+    let img = document.createElement("img");
+    img.src = "https://i.imgur.com/IfbBLfm.webp";
+    img.className = "foto";
+    extra.appendChild(img);
+  }
+
+  /* LIVIA (CORRIGIDO) */
+  if(nome.includes("livia") || nome.includes("lívia")) {
+    let msg = document.createElement("p");
+    msg.innerText = "Adorei cada momento que passamos juntos até hoje. Espero continuar passando muita raiva e carinho ao seu lado durante muito tempo. Agradeço por você ser essa amigona que você é, mas pra mim não há um dia mais feliz do que aquele dia em que você mandou essa foto:";
+
+    let img = document.createElement("img");
+    img.src = "https://i.imgur.com/yLftHM2.jpeg";
+    img.className = "foto";
+
+    extra.appendChild(msg);
+    extra.appendChild(img);
+  }
+}
+</script>
+
+</body>
+</html>
+```
